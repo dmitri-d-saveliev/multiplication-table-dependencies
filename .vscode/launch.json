@@ -1,0 +1,15 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch multiplication.html",
+            "type": "firefox",
+            "request": "launch",
+            "reAttach": true,
+            "file": "${workspaceFolder}/multiplication.html",
+            "webRoot": "${workspaceFolder}",
+            "preLaunchTask": "tsc: watch"
+
+        }
+    ]
+}

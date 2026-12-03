@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multiplication Table – LaTeX Formulas</title>
+
+  <!-- MathJax for LaTeX rendering -->
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    body {font-family: Arial, sans-serif; margin:20px; background:#f9f9f9;}
+    canvas {border:2px solid #333; background:#fff; box-shadow:0 4px 12px rgba(0,0,0,.1);}
+    .container {display: flex; gap: 20px; flex-wrap: wrap;}
+    .controls, .formula {margin:15px 0; padding:15px; background:#fff; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,.1);}
+    .controls label {margin-right:15px; cursor:pointer;}
+    .formula {font-size: 1.1em; min-width: 300px; min-height: 50px;}
+    .formula .mjx-math {font-size: 1.3em !important;}
+    .info {max-width:800px; margin:20px 0; padding:15px; background:#eef; border-radius:8px; font-size:14px;}
+    .legend {display:flex; gap:15px; flex-wrap:wrap; margin-top:8px;}
+    .legend span {display:inline-block; width:16px; height:16px; border-radius:3px;}
+  </style>
+</head>
+<body>
+
+  <h1>Interactive Multiplication Table</h1>
+  <p><em>Choose an identity and hover to see the formula and highlight.</em></p>
+
+  <div class="container">
+    <div>
+      <div class="controls">
+        <strong>Select Identity:</strong><br><br>
+        <label><input type="radio" name="identity" value="subtable" checked> Sub-table</label>
+        <label><input type="radio" name="identity" value="rowcol"> Row + Col</label>
+        <label><input type="radio" name="identity" value="diagonal"> Diagonal</label>
+        <label><input type="radio" name="identity" value="antidiagonal"> Anti-diagonal</label>
+      </div>
+      <div class="formula" id="calcDisplay">
+        <div id="calc">5+5=10</div>
+      </div>
+
+      <canvas id="tableCanvas"></canvas>
+    </div>
+
+    <div class="formula" id="formulaDisplay">
+      <strong>Formula:</strong><br>
+      <div id="math"></div>
+    </div>
+  </div>
+
+  <div class="info">
+    <strong>Current Highlight:</strong>
+    <div class="legend" id="currentLegend"></div>
+  </div>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
